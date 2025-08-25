@@ -1,4 +1,4 @@
-# LocalArxivWithAI
+# Local-AI-arixv
 
 一个面向本地的 arXiv 论文抓取、主题判别与摘要生成、向量化入库与检索的轻量系统：
 - 抓取当天 cs.AI 分区新论文
@@ -96,6 +96,6 @@ python mcp_server.py
 - 数据字段：title, pdf_link, abstract, keywords, summary, vector, date
 - 向量相似度：余弦相似度（内部使用 1 - cosine distance）
 - 关键词检索：基于 SQL where summary/abstract LIKE
-
-- 数据库
+- 数据采集自arxiv中cs.AI，2025.02～2025.08期间大模型相关的论文（不一定全）
+- 数据库链接: https://pan.baidu.com/s/197Nl3-G7niLcaHLhXQ0gzA?pwd=hajc 提取码: hajc
 
