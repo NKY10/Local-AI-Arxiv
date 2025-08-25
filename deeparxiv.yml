@@ -1,0 +1,947 @@
+app:
+  description: ''
+  icon: 📚
+  icon_background: '#E0EAFF'
+  mode: workflow
+  name: deeparxiv
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/json_process:0.0.2@7afb534cc85b28a8e9c7f9410d1cfc31fb7bd3950023355a37059dbe809ac776
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: bowenliang123/md_exporter:1.8.0@aa15ca94651e608fa2defef440cc5bbd22884053168bd2d41d132d5d1b021129
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.20@a0297ff9ba92d57b12efa51dad87bbf68f6556979d2f32ed15fc833a3a1f4f39
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/modelscope:0.0.5@68679d8d902a92a85bbf46c4b5c3be1809eb1bc51987a4bed22fb8af5f3df437
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1749612260496-source-1749612875210-target
+      selected: false
+      source: '1749612260496'
+      sourceHandle: source
+      target: '1749612875210'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: iteration
+      id: 1749622522494-source-1749630687109-target
+      selected: false
+      source: '1749622522494'
+      sourceHandle: source
+      target: '1749630687109'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1749630687109'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1749630687109start-source-1749631191019-target
+      selected: false
+      source: 1749630687109start
+      sourceHandle: source
+      target: '1749631191019'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1749630687109-source-1749633354102-target
+      selected: false
+      source: '1749630687109'
+      sourceHandle: source
+      target: '1749633354102'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: knowledge-retrieval
+      id: 1749612875210-source-1751891342341-target
+      source: '1749612875210'
+      sourceHandle: source
+      target: '1751891342341'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1751891342341-source-1749622522494-target
+      source: '1751891342341'
+      sourceHandle: source
+      target: '1749622522494'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1749630687109'
+        sourceType: tool
+        targetType: knowledge-retrieval
+      id: 1749631191019-source-1751891389106-target
+      source: '1749631191019'
+      sourceHandle: source
+      target: '1751891389106'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1749630687109'
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1751891389106-source-1749631044180-target
+      source: '1751891389106'
+      sourceHandle: source
+      target: '1749631044180'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1749633354102-source-1751892495989-target
+      source: '1749633354102'
+      sourceHandle: source
+      target: '1751892495989'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1751892495989-source-1749633484341-target
+      source: '1751892495989'
+      sourceHandle: source
+      target: '1749633484341'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1749010649203-source-1749612260496-target
+      source: '1749010649203'
+      sourceHandle: source
+      target: '1749612260496'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 文章主题
+          max_length: 1024
+          options: []
+          required: true
+          type: paragraph
+          variable: theme
+      height: 90
+      id: '1749010649203'
+      position:
+        x: 989.2061384652479
+        y: -133.84190196899485
+      positionAbsolute:
+        x: 989.2061384652479
+        y: -133.84190196899485
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 重写查询
+        model:
+          completion_params: {}
+          mode: chat
+          name: Qwen/Qwen3-8B
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 2f108b07-e5a1-448f-871e-b7b90f9b9ca7
+          role: system
+          text: '<Role>你是一个专注于人工智能领域的学术助手</Role>
+
+            <Task>根据用户输入的一组关键词生成一句学术性的描述。</Task>
+
+            <Reason>因为检索库算法是基于这种描述实现的语义检索，你写的越规范，检索结果越准确。</Reason>
+
+            <Output>
+
+            ```json
+
+            {"abstract":""}
+
+            ```
+
+            </Output>'
+        - id: 1e09be45-8c2f-458f-aeaa-3c6bc157a0b6
+          role: user
+          text: '{{#1749010649203.theme#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              abstract:
+                description: 对用户输入主题的摘要化描述
+                type: string
+            required:
+            - abstract
+            type: object
+        structured_output_enabled: true
+        title: Rewrite
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 118
+      id: '1749612260496'
+      position:
+        x: 1263.5744844006847
+        y: -133.84190196899485
+      positionAbsolute:
+        x: 1263.5744844006847
+        y: -133.84190196899485
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 提取重写之后的abstract
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          max: null
+          min: null
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          max: null
+          min: null
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_type: builtin
+        selected: false
+        title: JSON 解析
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: 1
+        tool_description: 一个解析JSON对象的工具
+        tool_label: JSON 解析
+        tool_name: parse
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1749612260496.structured_output#}}'
+          json_filter:
+            type: mixed
+            value: abstract
+        type: tool
+        version: '2'
+      height: 118
+      id: '1749612875210'
+      position:
+        x: 1257.4893115705097
+        y: 15.808483776402824
+      positionAbsolute:
+        x: 1257.4893115705097
+        y: 15.808483776402824
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1751891342341'
+          - result
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen/Qwen3-235B-A22B-Instruct-2507
+          provider: langgenius/modelscope/modelscope
+        prompt_template:
+        - edition_type: basic
+          id: 8142a1b2-7a45-4111-a970-bba1b6450d3e
+          role: system
+          text: '
+
+            '
+        - id: 0b9600df-b11f-47ff-bfb4-f0935f9b11aa
+          role: user
+          text: "<Theme>{{#1749612875210.text#}}</Theme>\n<Papers>{{#context#}}</Papers>\n\
+            <Role>你是人工智能领域专业的学者，负责综述规划</Role>\n<Task>根据用户提供的文章摘要，写一个综述的提纲规划，要完整。注意甄别Paper中的无关内容</Task>\n\
+            <Target>{{#1749010649203.theme#}}领域的综述</Target>\n<Require>需要保证各个子任务拼接后就是一个完整综述</Require>\n\
+            <Quality>这是学术综述，尽量保证段落性叙述，不要太多分点。章节可以分。文章全部采用markdown格式，但是注意规范标题层级，避免不同子任务冲突。以json代码块格式输出</Quality>\n\
+            标点符号前无需加反斜杠。\n<Output>\n```json\n{\n    \"plans\":[\n        {\n     \
+            \       \"task\" : \"写xxx，作为xxx的一个xxx部分\"，\n            \"role\" ：\"告知子任务执行者他是谁，在做什么（子任务对该综述任务完全不了解，这是让他写综述的一个章节）\"\
+            ，\n            \"subtitle\":\"用markdown带井号的格式，带编号\",\n            \"require\"\
+            : \"明确学术性写作要求，写作方法，写作格式，要避免大量使用项目列表分点，多用段落。明确该任务在xxx任务中的定位，明确所需要使用的markdown格式。规范文中的用语。<Papers>中的数据如何应用\"\
+            ,\n            \"keywords\": [\"\",\"\",\"\"],  # 用三个关键词概括子任务\n       \
+            \     \"retrival\": \"将子任务的主题用三个关键词扩展成一组学术性的描述，用于子任务知识查询的语句。\"\n     \
+            \   }\n    ]\n}\n```\n</Output>\n"
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              plans:
+                description: 子任务规划
+                items:
+                  additionalProperties: false
+                  properties: {}
+                  required: []
+                  type: object
+                type: array
+            required:
+            - plans
+            type: object
+        structured_output_enabled: true
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1749622522494'
+      position:
+        x: 1844.1717157313121
+        y: 15.808483776402824
+      positionAbsolute:
+        x: 1844.1717157313121
+        y: 15.808483776402824
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        error_handle_mode: continue-on-error
+        height: 211
+        is_parallel: true
+        iterator_selector:
+        - '1749622522494'
+        - structured_output
+        - plans
+        output_selector:
+        - '1749631044180'
+        - text
+        output_type: array[string]
+        parallel_nums: 4
+        selected: false
+        start_node_id: 1749630687109start
+        title: 迭代
+        type: iteration
+        width: 1372
+      height: 211
+      id: '1749630687109'
+      position:
+        x: 989.2061384652479
+        y: 196.22271686374557
+      positionAbsolute:
+        x: 989.2061384652479
+        y: 196.22271686374557
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1372
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1749630687109start
+      parentId: '1749630687109'
+      position:
+        x: 60
+        y: 81.5
+      positionAbsolute:
+        x: 1049.206138465248
+        y: 277.7227168637456
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1751891389106'
+          - result
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1749630687109'
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: Qwen/Qwen2.5-7B-Instruct
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: f0ccb0a8-a2cd-4886-81bb-d64f1b1d9706
+          role: system
+          text: '根据用户任务，和相关数据，写对应的综述章节，注意数据来源只在knowledge中获取。
+
+            注意甄别knowledge中的内容与任务是否一致，不一致的需要剔除。
+
+            注意格式必须规范！严格按照指定的markdown完成。
+
+            用中文回复！'
+        - id: fd847381-8afb-4eb4-81a9-0ddf1387017f
+          role: user
+          text: '<knowledge>
+
+            {{#context#}}
+
+            </knowledge>
+
+            <task>
+
+            {{#1749630687109.item#}}
+
+            </task>'
+        selected: false
+        title: 写章节
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1749631044180'
+      parentId: '1749630687109'
+      position:
+        x: 810.2221175834293
+        y: 70.3336472497125
+      positionAbsolute:
+        x: 1799.4282560486772
+        y: 266.5563641134581
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1749630687109'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          max: null
+          min: null
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          max: null
+          min: null
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_type: builtin
+        selected: false
+        title: JSON 解析子任务2
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: 1
+        tool_description: 一个解析JSON对象的工具
+        tool_label: JSON 解析
+        tool_name: parse
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1749630687109.item#}}'
+          json_filter:
+            type: mixed
+            value: retrival
+        type: tool
+        version: '2'
+      height: 90
+      id: '1749631191019'
+      parentId: '1749630687109'
+      position:
+        x: 204
+        y: 61
+      positionAbsolute:
+        x: 1193.206138465248
+        y: 257.2227168637456
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        code: "\ndef main(parts: str) -> dict:\n    ret = \"\"\n    for part in parts:\n\
+          \        ret += (part+\"\\n\")\n    return {\n        \"result\": ret,\n\
+          \    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 合并
+        type: code
+        variables:
+        - value_selector:
+          - '1749630687109'
+          - output
+          variable: parts
+      height: 54
+      id: '1749633354102'
+      position:
+        x: 989.2061384652479
+        y: 513.115539099798
+      positionAbsolute:
+        x: 989.2061384652479
+        y: 513.115539099798
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1749612260496'
+          - text
+          variable: text1
+        - value_selector:
+          - '1749622522494'
+          - text
+          variable: text2
+        - value_selector:
+          - '1749630687109'
+          - output
+          variable: output
+        - value_selector:
+          - '1749633354102'
+          - result
+          variable: result
+        - value_selector:
+          - '1751892495989'
+          - files
+          value_type: array[file]
+          variable: files1
+        selected: false
+        title: 结束
+        type: end
+      height: 194
+      id: '1749633484341'
+      position:
+        x: 1653.170656504788
+        y: 513.115539099798
+      positionAbsolute:
+        x: 1653.170656504788
+        y: 513.115539099798
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - jE5fDgcd4Id1b/xAMCShLp4RHyCea3cCo6JnOxjoUNiHgtqEl8db5K5Y4SFsgLqS
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: BAAI/bge-reranker-v2-m3
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: 0.5
+          top_k: 10
+        query_variable_selector:
+        - '1749612875210'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 2
+        type: knowledge-retrieval
+      height: 92
+      id: '1751891342341'
+      position:
+        x: 1549.0051468917416
+        y: 15.808483776402824
+      positionAbsolute:
+        x: 1549.0051468917416
+        y: 15.808483776402824
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - jE5fDgcd4Id1b/xAMCShLp4RHyCea3cCo6JnOxjoUNiHgtqEl8db5K5Y4SFsgLqS
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1749630687109'
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: BAAI/bge-reranker-v2-m3
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: 0.5
+          top_k: 10
+        query_variable_selector:
+        - '1749631191019'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 3
+        type: knowledge-retrieval
+      height: 92
+      id: '1751891389106'
+      parentId: '1749630687109'
+      position:
+        x: 508
+        y: 65
+      positionAbsolute:
+        x: 1497.206138465248
+        y: 261.2227168637456
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          label:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          label:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          md_text: ''
+          output_filename: ''
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Markdown 转 md 文件
+        tool_configurations: {}
+        tool_description: 将 Markdown 转换为 .md 文件的工具
+        tool_label: Markdown 转 md 文件
+        tool_name: md_to_md
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1749633354102.result#}}'
+          output_filename:
+            type: mixed
+            value: '{{#1749010649203.theme#}}'
+        type: tool
+        version: '2'
+      height: 54
+      id: '1751892495989'
+      position:
+        x: 1299.997679390344
+        y: 513.115539099798
+      positionAbsolute:
+        x: 1299.997679390344
+        y: 513.115539099798
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -365.3941624447916
+      y: 291.8337825911036
+      zoom: 0.6440913335861714
