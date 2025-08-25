@@ -1,0 +1,20 @@
+# Core dependencies
+gradio
+lancedb
+pandas
+pyarrow
+langchain-openai
+requests
+beautifulsoup4
+tqdm
+fastapi
+uvicorn
+python-dotenv
+numpy
+
+# BM25 sparse retrieval
+rank-bm25
+jieba
+
+# MCP server (optional)
+fastmcp
